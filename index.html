@@ -2,109 +2,277 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nuestros Viajes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Viajes · Nuestras aventuras</title>
   <style>
-    body {
+    * {
       margin: 0;
-      font-family: 'Arial', sans-serif;
-      background: #4A75D1;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #1a2e5c 0%, #2b4c7c 100%);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
       display: flex;
-      flex-direction: column; /* Apila los elementos verticalmente */
-      justify-content: flex-start;
-      align-items: center; /* Centra horizontalmente */
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       min-height: 100vh;
-      padding: 40px 10px;
+      padding: 2rem 1.5rem;
     }
 
-    .card {
-      background: #fff;
+    /* Tarjeta principal */
+    .travel-card {
+      max-width: 560px;
       width: 100%;
-      max-width: 400px;
-      border-radius: 15px;
-      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
-      text-align: center;
-      padding: 120px 20px 20px;
-      position: relative;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(0px);
+      border-radius: 2rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .card img {
-      width: 100px;
-      height: 100px;
+    .travel-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 30px 50px -18px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Encabezado con imagen de perfil */
+    .card-header {
+      position: relative;
+      background: linear-gradient(120deg, #f9f9fc, #eef2fa);
+      padding: 2rem 1.5rem 1.2rem 1.5rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .avatar {
+      width: 112px;
+      height: 112px;
       object-fit: cover;
       border-radius: 50%;
-      border: 6px solid #fff;
-      position: absolute;
-      top: -25px;
-      left: 50%;
-      transform: translateX(-50%);
+      border: 4px solid white;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+      margin-top: -3.8rem;
+      background: white;
     }
 
-    .card h2 {
-      margin: 10px 0;
-      font-size: 22px;
-      font-weight: bold;
-      color: #222;
+    .card-header h1 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      margin: 0.75rem 0 0.25rem;
+      color: #0f2b3d;
     }
 
-    .links {
-      margin-top: 20px;
-      max-height: 380px; /* Scroll vertical */
-      overflow-y: auto;
+    .subhead {
+      color: #4a627a;
+      font-size: 0.9rem;
+      font-weight: 400;
+      margin-bottom: 0.25rem;
     }
 
-    .link-item {
+    /* Listado de viajes */
+    .trips-list {
+      padding: 1.2rem 1.5rem 1.8rem;
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .trip-link {
+      display: flex;
       align-items: center;
-      padding: 15px;
-      margin: 10px 0;
-      border-radius: 20px;
-      background: #f8fdf9;
-      color: #4CAF50;
-      font-size: 16px;
+      justify-content: space-between;
+      background: #ffffff;
+      padding: 0.9rem 1.2rem;
+      border-radius: 1.6rem;
       text-decoration: none;
-      transition: 0.2s ease;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: #1e2f41;
+      transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      border: 1px solid #e9edf2;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
     }
 
-    .link-item:hover {
-      background: #eaf8f0;
+    .trip-link:hover {
+      background: #f5f9ff;
+      border-color: #cbdde9;
+      transform: translateX(6px);
+      box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.12);
     }
 
-    .arrow {
-      font-weight: bold;
-      color: #4CAF50;
+    .trip-date {
+      display: flex;
+      align-items: baseline;
+      gap: 0.4rem;
+      flex-wrap: wrap;
     }
 
-    /* Estilo para el texto debajo de la tarjeta */
-    .explanatory-text {
-        margin-top: 30px;
-        color: white;
-        font-size: 14px;
-        text-align: center;
-        max-width: 400px;
-        line-height: 2; /* Espaciado entre líneas */
+    .month-year {
+      font-weight: 600;
+      background: #eef3fc;
+      padding: 0.2rem 0.65rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      color: #1e5a7a;
+      letter-spacing: 0.3px;
+    }
+
+    .destination {
+      font-weight: 500;
+      margin-left: 0.25rem;
+      color: #1f3b4c;
+    }
+
+    .arrow-icon {
+      font-size: 1.2rem;
+      color: #2c7da0;
+      transition: transform 0.2s;
+    }
+
+    .trip-link:hover .arrow-icon {
+      transform: translateX(4px);
+    }
+
+    /* Scroll elegante */
+    .trips-list {
+      max-height: 440px;
+      overflow-y: auto;
+      padding-right: 0.5rem;
+    }
+
+    .trips-list::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .trips-list::-webkit-scrollbar-track {
+      background: #e2e8f0;
+      border-radius: 10px;
+    }
+
+    .trips-list::-webkit-scrollbar-thumb {
+      background: #b9cadb;
+      border-radius: 10px;
+    }
+
+    /* Texto explicativo debajo */
+    .footer-note {
+      max-width: 560px;
+      margin-top: 2rem;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.85rem;
+      font-weight: 450;
+      line-height: 1.5;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 0.8rem 1.2rem;
+      border-radius: 2.5rem;
+      backdrop-filter: blur(4px);
+      letter-spacing: 0.2px;
+    }
+
+    .footer-note strong {
+      font-weight: 500;
+      color: white;
+    }
+
+    /* Responsive */
+    @media (max-width: 500px) {
+      body {
+        padding: 1rem;
+      }
+      .travel-card {
+        border-radius: 1.5rem;
+      }
+      .trip-link {
+        padding: 0.75rem 1rem;
+      }
+      .destination {
+        font-size: 0.85rem;
+      }
+      .card-header h1 {
+        font-size: 1.5rem;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <img src="https://raw.githubusercontent.com/LeoBallari/viajes/refs/heads/main/img/foto.jpg" alt="Foto central">
+
+<div class="travel-card">
+  <div class="card-header">
+    <img class="avatar" src="https://raw.githubusercontent.com/LeoBallari/viajes/refs/heads/main/img/foto.jpg" alt="Foto viajera">
     <h1>Nuestros Viajes</h1>
-    <div class="links">
-      <a href="https://mega.nz/folder/eSoC2SrA#T6BmbIuOduc3qAcoOOiJdg" class="link-item">Ago 2025 // Merlo - Villa Gral. Belgrano <span class="arrow">→</span></a>
-      <a href="https://mega.nz/folder/Xapi3R6b#KlVnrVuD4vWnP4QR-nPgYw" class="link-item">May 2025 // Uruguay - Brasil <span class="arrow">→</span></a>
-      <a href="https://mega.nz/folder/CCQHHaiR#D6M4lQyY-0nTSnLe1MdCCg" class="link-item">May 2024 // Bonito Brasil <span class="arrow">→</span></a>
-      <a href="https://mega.nz/folder/WLJi2KYY#da7Unde1GRo5JhDoYsNTKA" class="link-item">May 2023 // Uyuni Bolivia <span class="arrow">→</span></a>
-      <a href="https://mega.nz/folder/rbIlmToC#rsWK0q7SeA-YKJPI44xuuQ" class="link-item">May 2022 // Norte Argentino <span class="arrow">→</span></a>
-      <a href="https://mega.nz/folder/maIw2LID#tKMe5puptxFXQCYUT4Q30Q" class="link-item">May 2021 // Norte Argentino <span class="arrow">→</span></a>
-    </div>
+    <div class="subhead">📸 recuerdos que se convierten en historias</div>
   </div>
-  
-  <p class="explanatory-text">
-    Descubre aquí todos nuestros viajes y aventuras, <br>
-    desde escapadas cortas hasta grandes travesías. <br>
-    Revive los mejores momentos con nosotros.
-  </p>
+
+  <div class="trips-list">
+    <!-- NUEVO VIAJE: Mayo 2026 -->
+    <a href="https://mega.nz/folder/LLBxwJRJ#gN75VkEZzfMAswF6WpinaQ" class="trip-link">
+      <div class="trip-date">
+        <span class="month-year">May 2026</span>
+        <span class="destination">Oeste, Norte y Centro Argentino</span>
+      </div>
+      <span class="arrow-icon">→</span>
+    </a>
+
+    <a href="https://mega.nz/folder/eSoC2SrA#T6BmbIuOduc3qAcoOOiJdg" class="trip-link">
+      <div class="trip-date">
+        <span class="month-year">Ago 2025</span>
+        <span class="destination">Merlo · Villa Gral. Belgrano</span>
+      </div>
+      <span class="arrow-icon">→</span>
+    </a>
+
+    <a href="https://mega.nz/folder/Xapi3R6b#KlVnrVuD4vWnP4QR-nPgYw" class="trip-link">
+      <div class="trip-date">
+        <span class="month-year">May 2025</span>
+        <span class="destination">Uruguay · Brasil</span>
+      </div>
+      <span class="arrow-icon">→</span>
+    </a>
+
+    <a href="https://mega.nz/folder/CCQHHaiR#D6M4lQyY-0nTSnLe1MdCCg" class="trip-link">
+      <div class="trip-date">
+        <span class="month-year">May 2024</span>
+        <span class="destination">Bonito, Brasil</span>
+      </div>
+      <span class="arrow-icon">→</span>
+    </a>
+
+    <a href="https://mega.nz/folder/WLJi2KYY#da7Unde1GRo5JhDoYsNTKA" class="trip-link">
+      <div class="trip-date">
+        <span class="month-year">May 2023</span>
+        <span class="destination">Uyuni, Bolivia</span>
+      </div>
+      <span class="arrow-icon">→</span>
+    </a>
+
+    <a href="https://mega.nz/folder/rbIlmToC#rsWK0q7SeA-YKJPI44xuuQ" class="trip-link">
+      <div class="trip-date">
+        <span class="month-year">May 2022</span>
+        <span class="destination">Norte Argentino</span>
+      </div>
+      <span class="arrow-icon">→</span>
+    </a>
+
+    <a href="https://mega.nz/folder/maIw2LID#tKMe5puptxFXQCYUT4Q30Q" class="trip-link">
+      <div class="trip-date">
+        <span class="month-year">May 2021</span>
+        <span class="destination">Norte Argentino</span>
+      </div>
+      <span class="arrow-icon">→</span>
+    </a>
+  </div>
+</div>
+
+<div class="footer-note">
+  🌍 <strong>Descubre cada destino</strong> · Escapadas cortas, grandes travesías y momentos únicos.<br>
+  Revive la magia de nuestros viajes.
+</div>
+
 </body>
 </html>
