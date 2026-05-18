@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
   <title>Viajes · Nuestras aventuras</title>
   <style>
     * {
@@ -19,67 +19,74 @@
       align-items: center;
       justify-content: center;
       min-height: 100vh;
-      padding: 2rem 1.5rem;
+      padding: 1.2rem;
     }
 
     /* Tarjeta principal */
     .travel-card {
-      max-width: 560px;
+      max-width: 500px;
       width: 100%;
       background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(0px);
-      border-radius: 2rem;
-      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.1);
+      border-radius: 1.8rem;
+      box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.3);
       overflow: hidden;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .travel-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 30px 50px -18px rgba(0, 0, 0, 0.45);
-    }
-
-    /* Encabezado con imagen de perfil */
+    /* Encabezado con imagen - versión móvil sin recortes */
     .card-header {
-      position: relative;
-      background: linear-gradient(120deg, #f9f9fc, #eef2fa);
-      padding: 2rem 1.5rem 1.2rem 1.5rem;
+      background: linear-gradient(135deg, #f5f7fc, #eef2f8);
+      padding: 1.8rem 1.5rem 1.2rem 1.5rem;
       text-align: center;
       border-bottom: 1px solid rgba(0, 0, 0, 0.05);
     }
 
     .avatar {
-      width: 112px;
-      height: 112px;
+      width: 100px;
+      height: 100px;
       object-fit: cover;
       border-radius: 50%;
-      border: 4px solid white;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
-      margin-top: -3.8rem;
+      border: 3px solid white;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+      margin-bottom: 0.8rem;
       background: white;
     }
 
     .card-header h1 {
-      font-size: 1.8rem;
-      font-weight: 600;
+      font-size: 1.6rem;
+      font-weight: 650;
       letter-spacing: -0.3px;
-      margin: 0.75rem 0 0.25rem;
+      margin: 0.25rem 0 0.2rem;
       color: #0f2b3d;
     }
 
     .subhead {
       color: #4a627a;
-      font-size: 0.9rem;
+      font-size: 0.8rem;
       font-weight: 400;
-      margin-bottom: 0.25rem;
     }
 
     /* Listado de viajes */
     .trips-list {
-      padding: 1.2rem 1.5rem 1.8rem;
+      padding: 1rem 1.2rem 1.5rem;
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      gap: 0.7rem;
+      max-height: 460px;
+      overflow-y: auto;
+    }
+
+    .trips-list::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .trips-list::-webkit-scrollbar-track {
+      background: #e9edf2;
+      border-radius: 10px;
+    }
+
+    .trips-list::-webkit-scrollbar-thumb {
+      background: #b9c4d0;
+      border-radius: 10px;
     }
 
     .trip-link {
@@ -87,28 +94,26 @@
       align-items: center;
       justify-content: space-between;
       background: #ffffff;
-      padding: 0.9rem 1.2rem;
-      border-radius: 1.6rem;
+      padding: 0.8rem 1rem;
+      border-radius: 1.4rem;
       text-decoration: none;
       font-weight: 500;
-      font-size: 0.95rem;
+      font-size: 0.85rem;
       color: #1e2f41;
-      transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-      border: 1px solid #e9edf2;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+      transition: all 0.2s ease;
+      border: 1px solid #eef2f7;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
     }
 
-    .trip-link:hover {
-      background: #f5f9ff;
-      border-color: #cbdde9;
-      transform: translateX(6px);
-      box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.12);
+    .trip-link:active {
+      background: #f0f5fb;
+      transform: scale(0.98);
     }
 
     .trip-date {
       display: flex;
       align-items: baseline;
-      gap: 0.4rem;
+      gap: 0.5rem;
       flex-wrap: wrap;
     }
 
@@ -117,62 +122,37 @@
       background: #eef3fc;
       padding: 0.2rem 0.65rem;
       border-radius: 30px;
-      font-size: 0.7rem;
+      font-size: 0.65rem;
       color: #1e5a7a;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
     }
 
     .destination {
       font-weight: 500;
-      margin-left: 0.25rem;
+      font-size: 0.85rem;
       color: #1f3b4c;
     }
 
     .arrow-icon {
-      font-size: 1.2rem;
+      font-size: 1.1rem;
       color: #2c7da0;
-      transition: transform 0.2s;
-    }
-
-    .trip-link:hover .arrow-icon {
-      transform: translateX(4px);
-    }
-
-    /* Scroll elegante */
-    .trips-list {
-      max-height: 440px;
-      overflow-y: auto;
-      padding-right: 0.5rem;
-    }
-
-    .trips-list::-webkit-scrollbar {
-      width: 5px;
-    }
-
-    .trips-list::-webkit-scrollbar-track {
-      background: #e2e8f0;
-      border-radius: 10px;
-    }
-
-    .trips-list::-webkit-scrollbar-thumb {
-      background: #b9cadb;
-      border-radius: 10px;
+      flex-shrink: 0;
+      margin-left: 0.5rem;
     }
 
     /* Texto explicativo debajo */
     .footer-note {
-      max-width: 560px;
-      margin-top: 2rem;
+      max-width: 500px;
+      margin-top: 1.5rem;
       text-align: center;
       color: rgba(255, 255, 255, 0.85);
-      font-size: 0.85rem;
-      font-weight: 450;
+      font-size: 0.75rem;
       line-height: 1.5;
       background: rgba(0, 0, 0, 0.2);
-      padding: 0.8rem 1.2rem;
-      border-radius: 2.5rem;
+      padding: 0.7rem 1rem;
+      border-radius: 2rem;
       backdrop-filter: blur(4px);
-      letter-spacing: 0.2px;
     }
 
     .footer-note strong {
@@ -180,22 +160,37 @@
       color: white;
     }
 
-    /* Responsive */
-    @media (max-width: 500px) {
+    /* Ajustes específicos para móviles pequeños */
+    @media (max-width: 450px) {
       body {
-        padding: 1rem;
+        padding: 0.8rem;
       }
-      .travel-card {
-        border-radius: 1.5rem;
+      
+      .avatar {
+        width: 85px;
+        height: 85px;
       }
-      .trip-link {
-        padding: 0.75rem 1rem;
-      }
-      .destination {
-        font-size: 0.85rem;
-      }
+      
       .card-header h1 {
-        font-size: 1.5rem;
+        font-size: 1.4rem;
+      }
+      
+      .trips-list {
+        padding: 0.9rem 1rem 1.3rem;
+        gap: 0.6rem;
+      }
+      
+      .trip-link {
+        padding: 0.7rem 0.9rem;
+      }
+      
+      .destination {
+        font-size: 0.8rem;
+      }
+      
+      .month-year {
+        font-size: 0.6rem;
+        padding: 0.15rem 0.55rem;
       }
     }
   </style>
@@ -210,7 +205,7 @@
   </div>
 
   <div class="trips-list">
-    <!-- NUEVO VIAJE: Mayo 2026 -->
+    <!-- Mayo 2026 - Nuevo viaje con enlace actualizado -->
     <a href="https://mega.nz/folder/LLBxwJRJ#gN75VkEZzfMAswF6WpinaQ" class="trip-link">
       <div class="trip-date">
         <span class="month-year">May 2026</span>
@@ -270,8 +265,8 @@
 </div>
 
 <div class="footer-note">
-  🌍 <strong>Descubre cada destino</strong> · Escapadas cortas, grandes travesías y momentos únicos.<br>
-  Revive la magia de nuestros viajes.
+  🌍 <strong>Descubre cada destino</strong> · Escapadas cortas, grandes travesías<br>
+  Revive la magia de nuestros viajes
 </div>
 
 </body>
