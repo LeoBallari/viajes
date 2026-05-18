@@ -22,69 +22,79 @@
       padding: 1.2rem;
     }
 
-    /* Tarjeta principal */
+    /* Tarjeta principal - contenedor flex con altura fija */
     .travel-card {
       max-width: 500px;
       width: 100%;
+      height: 85vh;
+      max-height: 650px;
       background: rgba(255, 255, 255, 0.97);
       border-radius: 1.8rem;
       box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
       overflow: hidden;
     }
 
-    /* Encabezado con imagen - versión móvil sin recortes */
+    /* Encabezado - se queda fijo (no scrollea) */
     .card-header {
       background: linear-gradient(135deg, #f5f7fc, #eef2f8);
-      padding: 1.8rem 1.5rem 1.2rem 1.5rem;
+      padding: 1.5rem 1.5rem 1rem 1.5rem;
       text-align: center;
       border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      flex-shrink: 0;
     }
 
     .avatar {
-      width: 100px;
-      height: 100px;
+      width: 90px;
+      height: 90px;
       object-fit: cover;
       border-radius: 50%;
       border: 3px solid white;
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
-      margin-bottom: 0.8rem;
+      margin-bottom: 0.6rem;
       background: white;
     }
 
     .card-header h1 {
-      font-size: 1.6rem;
+      font-size: 1.5rem;
       font-weight: 650;
       letter-spacing: -0.3px;
-      margin: 0.25rem 0 0.2rem;
+      margin: 0.2rem 0 0.15rem;
       color: #0f2b3d;
     }
 
     .subhead {
       color: #4a627a;
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       font-weight: 400;
     }
 
-    /* Listado de viajes */
+    /* Contenedor de la lista - SOLO ESTO HACE SCROLL */
+    .trips-list-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0.8rem 1.2rem 1.2rem 1.2rem;
+    }
+
     .trips-list {
-      padding: 1rem 1.2rem 1.5rem;
       display: flex;
       flex-direction: column;
       gap: 0.7rem;
-      max-height: 460px;
-      overflow-y: auto;
     }
 
-    .trips-list::-webkit-scrollbar {
+    /* Scrollbar personalizado */
+    .trips-list-container::-webkit-scrollbar {
       width: 4px;
     }
 
-    .trips-list::-webkit-scrollbar-track {
+    .trips-list-container::-webkit-scrollbar-track {
       background: #e9edf2;
       border-radius: 10px;
+      margin: 0.5rem 0;
     }
 
-    .trips-list::-webkit-scrollbar-thumb {
+    .trips-list-container::-webkit-scrollbar-thumb {
       background: #b9c4d0;
       border-radius: 10px;
     }
@@ -141,16 +151,16 @@
       margin-left: 0.5rem;
     }
 
-    /* Texto explicativo debajo */
+    /* Texto explicativo debajo - fijo también */
     .footer-note {
       max-width: 500px;
-      margin-top: 1.5rem;
+      margin-top: 1rem;
       text-align: center;
       color: rgba(255, 255, 255, 0.85);
-      font-size: 0.75rem;
-      line-height: 1.5;
+      font-size: 0.7rem;
+      line-height: 1.4;
       background: rgba(0, 0, 0, 0.2);
-      padding: 0.7rem 1rem;
+      padding: 0.6rem 1rem;
       border-radius: 2rem;
       backdrop-filter: blur(4px);
     }
@@ -160,24 +170,31 @@
       color: white;
     }
 
-    /* Ajustes específicos para móviles pequeños */
+    /* Ajustes para móviles pequeños */
     @media (max-width: 450px) {
       body {
         padding: 0.8rem;
       }
       
+      .travel-card {
+        max-height: 600px;
+      }
+      
       .avatar {
-        width: 85px;
-        height: 85px;
+        width: 75px;
+        height: 75px;
+      }
+      
+      .card-header {
+        padding: 1.2rem 1.2rem 0.8rem 1.2rem;
       }
       
       .card-header h1 {
-        font-size: 1.4rem;
+        font-size: 1.3rem;
       }
       
-      .trips-list {
-        padding: 0.9rem 1rem 1.3rem;
-        gap: 0.6rem;
+      .trips-list-container {
+        padding: 0.6rem 1rem 1rem 1rem;
       }
       
       .trip-link {
@@ -185,7 +202,7 @@
       }
       
       .destination {
-        font-size: 0.8rem;
+        font-size: 0.78rem;
       }
       
       .month-year {
@@ -198,69 +215,72 @@
 <body>
 
 <div class="travel-card">
+  <!-- Cabecera fija (no scrollea) -->
   <div class="card-header">
     <img class="avatar" src="https://raw.githubusercontent.com/LeoBallari/viajes/refs/heads/main/img/foto.jpg" alt="Foto viajera">
     <h1>Nuestros Viajes</h1>
     <div class="subhead">📸 recuerdos que se convierten en historias</div>
   </div>
 
-  <div class="trips-list">
-    <!-- Mayo 2026 - Nuevo viaje con enlace actualizado -->
-    <a href="https://mega.nz/folder/LLBxwJRJ#gN75VkEZzfMAswF6WpinaQ" class="trip-link">
-      <div class="trip-date">
-        <span class="month-year">May 2026</span>
-        <span class="destination">Oeste, Norte y Centro Argentino</span>
-      </div>
-      <span class="arrow-icon">→</span>
-    </a>
+  <!-- Solo esto hace scroll -->
+  <div class="trips-list-container">
+    <div class="trips-list">
+      <a href="https://mega.nz/folder/LLBxwJRJ#gN75VkEZzfMAswF6WpinaQ" class="trip-link">
+        <div class="trip-date">
+          <span class="month-year">May 2026</span>
+          <span class="destination">Oeste, Norte y Centro Argentino</span>
+        </div>
+        <span class="arrow-icon">→</span>
+      </a>
 
-    <a href="https://mega.nz/folder/eSoC2SrA#T6BmbIuOduc3qAcoOOiJdg" class="trip-link">
-      <div class="trip-date">
-        <span class="month-year">Ago 2025</span>
-        <span class="destination">Merlo · Villa Gral. Belgrano</span>
-      </div>
-      <span class="arrow-icon">→</span>
-    </a>
+      <a href="https://mega.nz/folder/eSoC2SrA#T6BmbIuOduc3qAcoOOiJdg" class="trip-link">
+        <div class="trip-date">
+          <span class="month-year">Ago 2025</span>
+          <span class="destination">Merlo · Villa Gral. Belgrano</span>
+        </div>
+        <span class="arrow-icon">→</span>
+      </a>
 
-    <a href="https://mega.nz/folder/Xapi3R6b#KlVnrVuD4vWnP4QR-nPgYw" class="trip-link">
-      <div class="trip-date">
-        <span class="month-year">May 2025</span>
-        <span class="destination">Uruguay · Brasil</span>
-      </div>
-      <span class="arrow-icon">→</span>
-    </a>
+      <a href="https://mega.nz/folder/Xapi3R6b#KlVnrVuD4vWnP4QR-nPgYw" class="trip-link">
+        <div class="trip-date">
+          <span class="month-year">May 2025</span>
+          <span class="destination">Uruguay · Brasil</span>
+        </div>
+        <span class="arrow-icon">→</span>
+      </a>
 
-    <a href="https://mega.nz/folder/CCQHHaiR#D6M4lQyY-0nTSnLe1MdCCg" class="trip-link">
-      <div class="trip-date">
-        <span class="month-year">May 2024</span>
-        <span class="destination">Bonito, Brasil</span>
-      </div>
-      <span class="arrow-icon">→</span>
-    </a>
+      <a href="https://mega.nz/folder/CCQHHaiR#D6M4lQyY-0nTSnLe1MdCCg" class="trip-link">
+        <div class="trip-date">
+          <span class="month-year">May 2024</span>
+          <span class="destination">Bonito, Brasil</span>
+        </div>
+        <span class="arrow-icon">→</span>
+      </a>
 
-    <a href="https://mega.nz/folder/WLJi2KYY#da7Unde1GRo5JhDoYsNTKA" class="trip-link">
-      <div class="trip-date">
-        <span class="month-year">May 2023</span>
-        <span class="destination">Uyuni, Bolivia</span>
-      </div>
-      <span class="arrow-icon">→</span>
-    </a>
+      <a href="https://mega.nz/folder/WLJi2KYY#da7Unde1GRo5JhDoYsNTKA" class="trip-link">
+        <div class="trip-date">
+          <span class="month-year">May 2023</span>
+          <span class="destination">Uyuni, Bolivia</span>
+        </div>
+        <span class="arrow-icon">→</span>
+      </a>
 
-    <a href="https://mega.nz/folder/rbIlmToC#rsWK0q7SeA-YKJPI44xuuQ" class="trip-link">
-      <div class="trip-date">
-        <span class="month-year">May 2022</span>
-        <span class="destination">Norte Argentino</span>
-      </div>
-      <span class="arrow-icon">→</span>
-    </a>
+      <a href="https://mega.nz/folder/rbIlmToC#rsWK0q7SeA-YKJPI44xuuQ" class="trip-link">
+        <div class="trip-date">
+          <span class="month-year">May 2022</span>
+          <span class="destination">Norte Argentino</span>
+        </div>
+        <span class="arrow-icon">→</span>
+      </a>
 
-    <a href="https://mega.nz/folder/maIw2LID#tKMe5puptxFXQCYUT4Q30Q" class="trip-link">
-      <div class="trip-date">
-        <span class="month-year">May 2021</span>
-        <span class="destination">Norte Argentino</span>
-      </div>
-      <span class="arrow-icon">→</span>
-    </a>
+      <a href="https://mega.nz/folder/maIw2LID#tKMe5puptxFXQCYUT4Q30Q" class="trip-link">
+        <div class="trip-date">
+          <span class="month-year">May 2021</span>
+          <span class="destination">Norte Argentino</span>
+        </div>
+        <span class="arrow-icon">→</span>
+      </a>
+    </div>
   </div>
 </div>
 
