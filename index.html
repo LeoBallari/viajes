@@ -616,24 +616,24 @@
           `;
         }).join('');
       } else {
-        tripsContainer.className = 'flex flex-col gap-3';
+        // VISTA LISTA COMPACTA
+        tripsContainer.className = 'flex flex-col gap-2';
         tripsContainer.innerHTML = list.map((trip) => {
           const hasVideo = hasAnyVideo(trip);
-          const videoBadge = `<span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold ${
+          const videoBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-semibold ${
             hasVideo
-              ? 'bg-sky-500/15 text-sky-700 dark:text-[#38bdf8]'
-              : 'bg-slate-100 dark:bg-[#071a26]/70 text-slate-500 dark:text-slate-400'
+              ? 'bg-sky-500/15 text-sky-700 dark:text-[#38bdf8] border border-sky-400/25'
+              : 'bg-slate-100 dark:bg-[#071a26]/70 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-sky-900/50'
           }">${hasVideo ? 'Video' : 'Video próx.'}</span>`;
-          const megaBadge = `<span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300">MEGA</span>`;
+          const megaBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-400/25">MEGA</span>`;
+
           return `
             <article
               data-trip-id="${trip.id}"
-              class="group cursor-pointer bg-white dark:bg-[#0d2b3e] border border-slate-200 dark:border-sky-800/50 hover:border-sky-400/60 rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center gap-4 hover:shadow-lg transition-all"
+              class="group cursor-pointer bg-white dark:bg-[#0d2b3e] border border-slate-200 dark:border-sky-800/50 hover:border-sky-400/60 rounded-xl px-3 py-2 sm:px-4 sm:py-2.5 flex items-center gap-3 sm:gap-4 hover:shadow-md transition-all"
             >
-              <div class="relative w-full sm:w-40 aspect-[16/10] rounded-xl overflow-hidden bg-gradient-to-br ${trip.gradient} shrink-0">
-                <div class="absolute inset-0 flex items-center justify-center select-none pointer-events-none">
-                  <span class="text-2xl font-black text-white/25">${trip.year}</span>
-                </div>
+              <!-- Miniatura chica -->
+              <div class="relative w-16 h-10 sm:w-20 sm:h-12 rounded-lg overflow-hidden bg-gradient-to-br ${trip.gradient} shrink-0">
                 <img
                   src="${trip.cover}"
                   alt="${trip.title}"
@@ -643,17 +643,22 @@
                 />
               </div>
 
-              <div class="flex-1 min-w-0">
-                <div class="flex flex-wrap items-center gap-2 mb-1">
-                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-[#38bdf8]">${trip.date}</span>
-                  <span class="text-xs font-medium text-slate-500 dark:text-slate-300">${trip.region}</span>
+              <!-- Datos principales en línea -->
+              <div class="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-center sm:gap-3">
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-700 dark:text-[#38bdf8] whitespace-nowrap">${trip.date}</span>
+                  <span class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 truncate">${trip.region}</span>
                 </div>
-                <h2 class="text-sm sm:text-lg font-extrabold leading-snug line-clamp-2 sm:line-clamp-1 group-hover:text-sky-600 dark:group-hover:text-[#38bdf8] transition-colors">${trip.title}</h2>
-                ${renderRidersInline(trip.riders, 'mt-1')}
-                <div class="flex sm:hidden items-center gap-1.5 mt-2">${videoBadge}${megaBadge}</div>
+                <h2 class="text-sm sm:text-base font-bold leading-tight truncate group-hover:text-sky-600 dark:group-hover:text-[#38bdf8] transition-colors">
+                  ${trip.title}
+                </h2>
               </div>
 
-              <div class="hidden sm:flex items-center gap-2 shrink-0">${videoBadge}${megaBadge}</div>
+              <!-- Etiquetas compactas a la derecha -->
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${videoBadge}
+                ${megaBadge}
+              </div>
             </article>
           `;
         }).join('');
