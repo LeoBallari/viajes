@@ -218,14 +218,8 @@
       <p class="text-xs text-slate-500 dark:text-slate-300 mb-4">
         Escaneá este código para abrir el hub de <strong>Rumbo al Horizonte</strong> desde el celular.
       </p>
-      <div class="mx-auto w-52 h-52 rounded-2xl bg-white p-3 border border-slate-200 shadow-inner flex items-center justify-center">
-        <img src="qr.png" alt="Código QR Rumbo al Horizonte" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); document.getElementById('qrFallback').classList.remove('hidden');" />
-        <div id="qrFallback" class="hidden flex flex-col items-center justify-center text-slate-500">
-          <svg class="w-20 h-20 text-[#071a26]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 3h3m3-3v3m0 3h.01M14 14h.01M17 17v3" />
-          </svg>
-          <span class="text-[11px] font-semibold mt-1">Subí tu archivo qr.png</span>
-        </div>
+      <div class="mx-auto w-56 h-56 rounded-2xl bg-white p-3 border border-slate-200 shadow-inner flex items-center justify-center overflow-hidden">
+        <div id="qrcodeBox" class="w-full h-full flex items-center justify-center [&_img]:w-full [&_img]:h-full [&_img]:object-contain [&_canvas]:max-w-full [&_canvas]:max-h-full"></div>
       </div>
       <button id="copyUrlBtn" type="button" class="mt-5 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-[#0ea5e9] hover:bg-[#38bdf8] text-[#071a26] transition-colors">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -271,6 +265,9 @@
     </svg>
     <span id="toastMessage">Enlace copiado al portapapeles</span>
   </div>
+
+  <!-- Librería para generar el QR automáticamente -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
   <script>
     const TRIPS = [
@@ -924,10 +921,25 @@
       if (e.target === tripModal) closeTripModal();
     });
 
+    let qrGenerated = false;
     openQrBtn.addEventListener('click', () => {
+      if (!qrGenerated && window.QRCode) {
+        const box = document.getElementById('qrcodeBox');
+        box.innerHTML = '';
+        new QRCode(box, {
+          text: window.location.href,
+          width: 200,
+          height: 200,
+          colorDark: '#071a26',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.H
+        });
+        qrGenerated = true;
+      }
       qrModal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     });
+
     closeQrBtn.addEventListener('click', () => {
       qrModal.classList.add('hidden');
       document.body.style.overflow = '';
