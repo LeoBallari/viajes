@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rumbo al Horizonte — Nuestros Viajes en Moto</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            moto: {
+              deep: '#071a26',
+              panel: '#0d2b3e',
+              card: '#10354c',
+              sky: '#38bdf8',
+              route: '#0ea5e9',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .glass-nav {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.97) translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    .animate-modal {
+      animation: fadeInScale 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 dark:bg-[#071a26] dark:text-[#f8fafc] font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- MENÚ SUPERIOR FIJO -->
+  <header class="sticky top-0 z-40 glass-nav bg-white/90 dark:bg-[#071a26]/90 border-b border-slate-200 dark:border-sky-900/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Logo a la izquierda -->
+      <a href="#" id="logoReset" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-10 h-10 rounded-xl bg-[#0d2b3e] border border-sky-400/40 flex items-center justify-center overflow-hidden shadow-md shadow-sky-950/40 group-hover:scale-105 transition-transform">
+          <img
+            id="brandLogoImg"
+            src="logo.png"
+            alt="Rumbo al Horizonte"
+            class="w-full h-full object-contain p-0.5"
+            onerror="this.classList.add('hidden'); document.getElementById('brandLogoFallback').classList.remove('hidden');"
+          />
+          <!-- Fallback SVG de moto si todavía no se subió logo.png -->
+          <svg id="brandLogoFallback" class="hidden w-6 h-6 text-[#38bdf8]" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <circle cx="5.5" cy="17.5" r="3" />
+            <circle cx="18.5" cy="17.5" r="3" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 17.5h4l2.5-6h-5l-1.5 3M14 8h3l1.5 3.5M14 11.5l4.5 6" />
+          </svg>
+        </div>
+        <div class="hidden sm:block leading-tight">
+          <span class="font-extrabold tracking-tight text-base text-slate-900 dark:text-[#f8fafc] block">Rumbo al Horizonte</span>
+          <span class="text-[11px] font-medium text-sky-600 dark:text-[#38bdf8]">Nuestros Viajes en Moto</span>
+        </div>
+      </a>
+
+      <!-- Buscador en tiempo real -->
+      <div class="flex-1 max-w-md relative">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Buscar destino, año o etiqueta..."
+          class="w-full pl-10 pr-9 py-2 rounded-xl text-base sm:text-sm bg-slate-100 dark:bg-[#0d2b3e] border border-slate-200 dark:border-sky-800/60 focus:outline-none focus:ring-2 focus:ring-sky-400/50 focus:border-[#38bdf8] placeholder:text-slate-400 transition-all"
+        />
+        <button
+          id="clearSearchBtn"
+          type="button"
+          title="Limpiar búsqueda"
+          class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-white"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Acciones derechas: Compartir / QR y Tema -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button
+          id="openQrBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-sky-500/15 hover:bg-sky-500/25 text-sky-700 dark:text-[#38bdf8] border border-sky-400/30 transition-colors"
+          title="Compartir enlace o ver QR"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 3h3m3-3v3m0 3h.01M14 14h.01M17 17v3" />
+          </svg>
+          <span class="hidden md:inline">Compartir / QR</span>
+        </button>
+
+        <button
+          id="themeToggleBtn"
+          type="button"
+          class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-[#0d2b3e] dark:hover:bg-[#10354c] border border-slate-200 dark:border-sky-800/60 text-slate-700 dark:text-[#38bdf8] transition-colors"
+          aria-label="Cambiar tema oscuro/claro"
+          title="Alternar tema"
+        >
+          <!-- Sol (visible en modo oscuro) -->
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Luna (visible en modo claro) -->
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- Encabezado editorial compacto -->
+    <section class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-700 dark:text-[#38bdf8] border border-sky-400/25 mb-2.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#38bdf8]"></span>
+          Bitácora del grupo
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-[#f8fafc]">
+          Nuestros Viajes en Moto
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300/80 mt-1 max-w-2xl">
+          Elegí un recorrido para ver el video resumen, recorrer las miniaturas o abrir la carpeta completa en <strong>MEGA</strong>.
+        </p>
+      </div>
+      <div id="statsBar" class="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-600 dark:text-sky-200/80 shrink-0"></div>
+    </section>
+
+    <!-- Filtros por chips + selector de vista -->
+    <section class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <nav aria-label="Filtros de viajes" id="filterContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0"></nav>
+
+      <div class="inline-flex items-center self-start sm:self-auto bg-slate-200/80 dark:bg-[#0d2b3e] p-1 rounded-xl border border-slate-300/70 dark:border-sky-800/60 shrink-0">
+        <button
+          id="viewGridBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-[#0ea5e9] text-slate-900 dark:text-[#071a26] shadow-sm"
+          title="Vista en grilla"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+          </svg>
+          Grilla
+        </button>
+        <button
+          id="viewListBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+          title="Vista en lista"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          Lista
+        </button>
+      </div>
+    </section>
+
+    <!-- Grilla / Lista de viajes -->
+    <section id="tripsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></section>
+
+    <!-- Estado vacío -->
+    <div id="emptyState" class="hidden text-center py-16 px-4">
+      <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-slate-200 dark:bg-[#0d2b3e] border border-sky-800/40 flex items-center justify-center text-sky-500">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h3 class="text-base font-bold">No encontramos viajes con ese filtro</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Probá con otro año, país o volvé a "Todos".</p>
+      <button id="resetFiltersBtn" type="button" class="mt-4 px-4 py-2 rounded-xl text-sm font-semibold bg-[#0ea5e9] hover:bg-[#38bdf8] text-[#071a26] transition-colors">
+        Mostrar todos los viajes
+      </button>
+    </div>
+  </main>
+
+  <!-- PIE DE PÁGINA MINIMALISTA -->
+  <footer class="mt-10 border-t border-slate-200 dark:border-sky-900/50 bg-white/70 dark:bg-[#071a26]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <p class="font-medium">Rumbo al Horizonte · Archivo privado para el grupo de viaje</p>
+      <p class="text-[11px] opacity-80">Listo para alojar en Cloudflare Pages</p>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: DETALLE DEL VIAJE -->
+  <div id="tripModal" class="hidden fixed inset-0 z-50 bg-[#040f17]/85 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-6">
+    <div class="animate-modal bg-white dark:bg-[#0d2b3e] border border-slate-200 dark:border-sky-700/40 rounded-3xl w-full max-w-4xl max-h-[90dvh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Encabezado del modal -->
+      <div class="px-4 sm:px-6 py-3 sm:py-4 border-b border-slate-200 dark:border-sky-900/70 flex items-start justify-between gap-3 shrink-0">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1 mb-1">
+            <span id="modalDate" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-[#38bdf8] border border-sky-400/25"></span>
+            <span id="modalRegion" class="text-xs font-semibold text-slate-500 dark:text-slate-300"></span>
+          </div>
+          <h2 id="modalTitle" class="text-lg sm:text-2xl font-extrabold leading-tight line-clamp-2"></h2>
+          <div id="modalRiders" class="hidden mt-1.5 flex flex-wrap items-center gap-1.5"></div>
+        </div>
+        <button
+          id="closeTripModalBtn"
+          type="button"
+          class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-[#071a26] dark:hover:bg-[#10354c] text-slate-600 dark:text-slate-300 transition-colors shrink-0"
+          aria-label="Cerrar detalle"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Botón principal grande hacia MEGA -->
+      <div class="px-5 sm:px-6 py-3.5 bg-slate-50 dark:bg-[#071a26]/70 border-b border-slate-200 dark:border-sky-900/70">
+        <a
+          id="modalMegaBtn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl text-sm sm:text-base font-bold bg-gradient-to-r from-[#0ea5e9] to-[#38bdf8] hover:from-[#38bdf8] hover:to-[#0ea5e9] text-[#071a26] shadow-lg shadow-sky-950/30 transition-all"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+          Abrir carpeta completa en MEGA
+        </a>
+      </div>
+
+      <!-- Pestañas del modal: Video resumen / Galería rápida -->
+      <div class="px-5 sm:px-6 pt-3 border-b border-slate-200 dark:border-sky-900/70 flex items-center gap-2">
+        <button
+          id="tabVideoBtn"
+          type="button"
+          class="px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-[#38bdf8] text-sky-700 dark:text-[#38bdf8] transition-colors inline-flex items-center gap-1.5"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          Video resumen
+        </button>
+        <button
+          id="tabGalleryBtn"
+          type="button"
+          class="px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition-colors inline-flex items-center gap-1.5"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          Galería rápida (Miniaturas)
+        </button>
+      </div>
+
+      <!-- Contenido desplazable de las pestañas -->
+      <div class="p-5 sm:p-6 overflow-y-auto flex-1">
+        <!-- Panel Video -->
+        <div id="panelVideo"></div>
+
+        <!-- Panel Galería -->
+        <div id="panelGallery" class="hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: COMPARTIR / QR -->
+  <div id="qrModal" class="hidden fixed inset-0 z-50 bg-[#040f17]/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="animate-modal bg-white dark:bg-[#0d2b3e] border border-slate-200 dark:border-sky-700/40 rounded-3xl w-full max-w-sm p-6 text-center shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-extrabold">Compartir / QR</h2>
+        <button
+          id="closeQrBtn"
+          type="button"
+          class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-[#071a26] dark:hover:bg-[#10354c] text-slate-600 dark:text-slate-300"
+          aria-label="Cerrar QR"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-500 dark:text-slate-300 mb-4">
+        Escaneá este código para abrir el hub de <strong>Rumbo al Horizonte</strong> desde el celular.
+      </p>
+
+      <div class="mx-auto w-52 h-52 rounded-2xl bg-white p-3 border border-slate-200 shadow-inner flex items-center justify-center">
+        <img
+          src="qr.png"
+          alt="Código QR Rumbo al Horizonte"
+          class="w-full h-full object-contain"
+          onerror="this.classList.add('hidden'); document.getElementById('qrFallback').classList.remove('hidden');"
+        />
+        <!-- Fallback SVG si todavía no se subió qr.png -->
+        <div id="qrFallback" class="hidden flex flex-col items-center justify-center text-slate-500">
+          <svg class="w-20 h-20 text-[#071a26]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 3h3m3-3v3m0 3h.01M14 14h.01M17 17v3" />
+          </svg>
+          <span class="text-[11px] font-semibold mt-1">Subí tu archivo qr.png</span>
+        </div>
+      </div>
+
+      <button
+        id="copyUrlBtn"
+        type="button"
+        class="mt-5 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-[#0ea5e9] hover:bg-[#38bdf8] text-[#071a26] transition-colors"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+        </svg>
+        Copiar URL actual
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 3: LIGHTBOX PANTALLA COMPLETA -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-[60] bg-black/95 flex flex-col">
+    <div class="flex items-center justify-between px-4 sm:px-6 py-4 text-white/90">
+      <div class="min-w-0">
+        <p id="lightboxCaption" class="text-sm sm:text-base font-medium truncate"></p>
+        <p id="lightboxCounter" class="text-xs text-white/60"></p>
+      </div>
+      <button
+        id="closeLightboxBtn"
+        type="button"
+        class="p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+        aria-label="Cerrar visor"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="flex-1 relative flex items-center justify-center px-12 sm:px-20 pb-8 min-h-0">
+      <button
+        id="prevPhotoBtn"
+        type="button"
+        class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors"
+        aria-label="Foto anterior"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <img
+        id="lightboxImg"
+        src=""
+        alt=""
+        class="max-h-full max-w-full rounded-2xl object-contain shadow-2xl select-none"
+      />
+
+      <button
+        id="nextPhotoBtn"
+        type="button"
+        class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors"
+        aria-label="Siguiente foto"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Aviso Toast -->
+  <div
+    id="toast"
+    class="pointer-events-none opacity-0 translate-y-3 fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-[#f8fafc] text-white dark:text-[#071a26] text-xs sm:text-sm font-bold shadow-xl flex items-center gap-2 transition-all duration-300"
+  >
+    <svg class="w-4 h-4 text-emerald-400 dark:text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastMessage">Enlace copiado al portapapeles</span>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * GUÍA RÁPIDA PARA EDITAR TUS VIAJES (Solo tenés que tocar el array TRIPS)
+     * ----------------------------------------------------------------------------
+     * 1. megaUrl:   Pegá el enlace público de la carpeta de MEGA.
+     *               Ejemplo: 'https://mega.nz/folder/AbCdEf#123456'
+     *
+     * 2. youtubeId: Pegá SOLO el código del video de YouTube (No listado).
+     *               Si el link es: https://www.youtube.com/watch?v=dQw4w9WgXcQ
+     *               o https://youtu.be/dQw4w9WgXcQ
+     *               -> youtubeId es: 'dQw4w9WgXcQ'
+     *               Si todavía no lo subiste, dejalo vacío: ''
+     *
+     * 3. cover:     Ruta a la imagen de portada liviana en tu carpeta thumbs/
+     *               Ejemplo: 'thumbs/2026-portada.webp'
+     *               Si el archivo todavía no existe, la tarjeta muestra un
+     *               fondo degradado temático automáticamente.
+     *
+     * 4. photos:    Lista de miniaturas livianas para la galería rápida.
+     *               Ejemplo:
+     *               photos: [
+     *                 { src: 'thumbs/2026-01.webp', caption: 'Cuesta de Miranda' },
+     *                 { src: 'thumbs/2026-02.webp', caption: 'Purmamarca' }
+     *               ]
+     *
+     * 5. riders:    Lista con los nombres de los integrantes que hicieron el viaje.
+     *               Ejemplo: riders: ['Juan', 'Pedro', 'Carlos']
+     *               Si todavía no los cargaste, dejalo vacío: []
+     * ============================================================================
+     */
+    const TRIPS = [
+      {
+        id: 'oeste-norte-centro-2026',
+        date: 'Mayo 2026',
+        year: '2026',
+        region: 'Argentina',
+        title: 'Oeste, Norte y Centro Argentino',
+        tags: ['2026', 'Argentina', 'Moto'],
+        riders: [], // Ej: ['Juan', 'Pedro', 'Carlos']
+        cover: 'thumbs/2026-noa.webp',
+        megaUrl: 'https://mega.nz/folder/LLBxwJRJ#gN75VkEZzfMAswF6WpinaQ',
+        youtubeId: '', // Pegá acá solo el ID de YouTube (No listado)
+        photos: [],    // Ejemplo: [{ src: 'thumbs/2026-01.webp', caption: 'Cuesta de Miranda' }]
+        gradient: 'from-[#0c2d48] via-[#0e7490] to-[#0284c7]' // Azul cordillera y ruta
+      },
+      {
+        id: 'merlo-vgb-2025',
+        date: 'Agosto 2025',
+        year: '2025',
+        region: 'Argentina',
+        title: 'Merlo · Villa Gral. Belgrano',
+        tags: ['2025', 'Argentina', 'Moto'],
+        riders: [],
+        cover: 'thumbs/2025-merlo.webp',
+        megaUrl: 'https://mega.nz/folder/eSoC2SrA#T6BmbIuOduc3qAcoOOiJdg',
+        youtubeId: '',
+        photos: [],
+        gradient: 'from-[#1e293b] via-[#b45309] to-[#d97706]' // Ámbar sierras al atardecer
+      },
+      {
+        id: 'uruguay-brasil-2025',
+        date: 'Mayo 2025',
+        year: '2025',
+        region: 'Internacional',
+        title: 'Uruguay · Brasil',
+        tags: ['2025', 'Internacional', 'Moto'],
+        riders: [],
+        cover: 'thumbs/2025-uy-br.webp',
+        megaUrl: 'https://mega.nz/folder/Xapi3R6b#KlVnrVuD4vWnP4QR-nPgYw',
+        youtubeId: '',
+        photos: [],
+        gradient: 'from-[#0f3d3e] via-[#0d9488] to-[#0284c7]' // Turquesa costa y océano
+      },
+      {
+        id: 'bonito-brasil-2024',
+        date: 'Mayo 2024',
+        year: '2024',
+        region: 'Internacional',
+        title: 'Bonito, Brasil',
+        tags: ['2024', 'Internacional', 'Moto'],
+        riders: [],
+        cover: 'thumbs/2024-bonito.webp',
+        megaUrl: 'https://mega.nz/folder/CCQHHaiR#D6M4lQyY-0nTSnLe1MdCCg',
+        youtubeId: '',
+        photos: [],
+        gradient: 'from-[#064e3b] via-[#059669] to-[#0d9488]' // Verde selva y ríos cristalinos
+      },
+      {
+        id: 'uyuni-bolivia-2023',
+        date: 'Mayo 2023',
+        year: '2023',
+        region: 'Internacional',
+        title: 'Uyuni, Bolivia',
+        tags: ['2023', 'Internacional', 'Moto'],
+        riders: [],
+        cover: 'thumbs/2023-uyuni.webp',
+        megaUrl: 'https://mega.nz/folder/WLJi2KYY#da7Unde1GRo5JhDoYsNTKA',
+        youtubeId: '',
+        photos: [],
+        gradient: 'from-[#164e63] via-[#0ea5e9] to-[#7dd3fc]' // Salar celeste y horizonte
+      },
+      {
+        id: 'norte-argentino-2022',
+        date: 'Mayo 2022',
+        year: '2022',
+        region: 'Argentina',
+        title: 'Norte Argentino',
+        tags: ['2022', 'Argentina', 'Moto'],
+        riders: [],
+        cover: 'thumbs/2022-norte.webp',
+        megaUrl: 'https://mega.nz/folder/rbIlmToC#rsWK0q7SeA-YKJPI44xuuQ',
+        youtubeId: '',
+        photos: [],
+        gradient: 'from-[#451a03] via-[#9a3412] to-[#ea580c]' // Terracota y quebrada
+      },
+      {
+        id: 'norte-argentino-2021',
+        date: 'Mayo 2021',
+        year: '2021',
+        region: 'Argentina',
+        title: 'Norte Argentino',
+        tags: ['2021', 'Argentina', 'Moto'],
+        riders: [],
+        cover: 'thumbs/2021-norte.webp',
+        megaUrl: 'https://mega.nz/folder/maIw2LID#tKMe5puptxFXQCYUT4Q30Q',
+        youtubeId: '',
+        photos: [],
+        gradient: 'from-[#1e1b4b] via-[#3730a3] to-[#0e7490]' // Azul noche andina
+      }
+    ];
+
+    const FILTERS = ['Todos', '2026', '2025', '2024', '2023', '2022', '2021', 'Argentina', 'Internacional', 'Moto'];
+
+    // Estado de la aplicación
+    let activeFilter = 'Todos';
+    let searchQuery = '';
+    let viewMode = 'grid';
+    let activeTrip = null;
+    let activeTab = 'video';
+    let activePhotoIndex = 0;
+    let toastTimer = null;
+
+    // DOM
+    const filterContainer = document.getElementById('filterContainer');
+    const tripsContainer = document.getElementById('tripsContainer');
+    const emptyState = document.getElementById('emptyState');
+    const statsBar = document.getElementById('statsBar');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+    const logoReset = document.getElementById('logoReset');
+    const viewGridBtn = document.getElementById('viewGridBtn');
+    const viewListBtn = document.getElementById('viewListBtn');
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+
+    // Trip Modal
+    const tripModal = document.getElementById('tripModal');
+    const closeTripModalBtn = document.getElementById('closeTripModalBtn');
+    const modalDate = document.getElementById('modalDate');
+    const modalRegion = document.getElementById('modalRegion');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalRiders = document.getElementById('modalRiders');
+    const modalMegaBtn = document.getElementById('modalMegaBtn');
+    const tabVideoBtn = document.getElementById('tabVideoBtn');
+    const tabGalleryBtn = document.getElementById('tabGalleryBtn');
+    const panelVideo = document.getElementById('panelVideo');
+    const panelGallery = document.getElementById('panelGallery');
+
+    // QR Modal
+    const qrModal = document.getElementById('qrModal');
+    const openQrBtn = document.getElementById('openQrBtn');
+    const closeQrBtn = document.getElementById('closeQrBtn');
+    const copyUrlBtn = document.getElementById('copyUrlBtn');
+
+    // Lightbox Modal
+    const lightboxModal = document.getElementById('lightboxModal');
+    const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxCounter = document.getElementById('lightboxCounter');
+    const prevPhotoBtn = document.getElementById('prevPhotoBtn');
+    const nextPhotoBtn = document.getElementById('nextPhotoBtn');
+
+    // Placeholder SVG atractivo con gradiente temático cuando no existe thumbs/...
+    function buildCoverFallback(trip) {
+      const title = encodeURIComponent(trip.title);
+      const date = encodeURIComponent(trip.date);
+      return `data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='500' viewBox='0 0 800 500'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230d2b3e'/%3E%3Cstop offset='60%25' stop-color='%23071a26'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='500' fill='url(%23bg)'/%3E%3Cpath d='M0 390 Q220 330 420 385 T800 340 L800 500 L0 500 Z' fill='%23071a26' fill-opacity='0.65'/%3E%3Cpath d='M0 440 Q260 390 520 430 T800 395' stroke='%2338bdf8' stroke-width='4' stroke-opacity='0.5' fill='none'/%3E%3Ctext x='50%25' y='44%25' dominant-baseline='middle' text-anchor='middle' fill='%2338bdf8' font-family='Inter, sans-serif' font-size='22' font-weight='700'%3E${date}%3C/text%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f8fafc' font-family='Inter, sans-serif' font-size='32' font-weight='800'%3E${title}%3C/text%3E%3C/svg%3E`;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function copyCurrentUrl() {
+      const url = window.location.href;
+      try {
+        const input = document.createElement('input');
+        input.value = url;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        document.body.removeChild(input);
+        showToast('URL copiada al portapapeles');
+      } catch (err) {
+        showToast('Copiá la dirección desde el navegador');
+      }
+    }
+
+    function renderStats(list) {
+      const withVideo = list.filter((t) => Boolean(t.youtubeId)).length;
+      statsBar.innerHTML = `
+        <span class="px-2.5 py-1 rounded-lg bg-slate-200/80 dark:bg-[#0d2b3e] border border-slate-300/60 dark:border-sky-800/50">${list.length} ${list.length === 1 ? 'viaje' : 'viajes'}</span>
+        <span class="px-2.5 py-1 rounded-lg bg-slate-200/80 dark:bg-[#0d2b3e] border border-slate-300/60 dark:border-sky-800/50">${withVideo} con video</span>
+      `;
+    }
+
+    function renderFilters() {
+      filterContainer.innerHTML = FILTERS.map((filter) => {
+        const isActive = filter === activeFilter;
+        const classes = isActive
+          ? 'bg-[#0ea5e9] text-[#071a26] border-transparent shadow-sm'
+          : 'bg-white dark:bg-[#0d2b3e] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-sky-800/60 hover:border-sky-400/60';
+        return `
+          <button
+            type="button"
+            data-filter="${filter}"
+            class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border whitespace-nowrap transition-all ${classes}"
+          >
+            ${filter}
+          </button>
+        `;
+      }).join('');
+
+      filterContainer.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          renderFilters();
+          renderTrips();
+        });
+      });
+    }
+
+    function getFilteredTrips() {
+      const q = searchQuery.trim().toLowerCase();
+      return TRIPS.filter((t) => {
+        const matchesFilter =
+          activeFilter === 'Todos' ||
+          t.year === activeFilter ||
+          t.region === activeFilter ||
+          t.tags.includes(activeFilter);
+
+        if (!matchesFilter) return false;
+        if (!q) return true;
+
+        return [t.title, t.date, t.year, t.region, ...t.tags, ...(t.riders || [])]
+          .join(' ')
+          .toLowerCase()
+          .includes(q);
+      });
+    }
+
+    // Ícono + texto compacto de integrantes para tarjetas y lista
+    function renderRidersInline(riders, extraClass = '') {
+      if (!riders || !riders.length) return '';
+      return `
+        <div class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-300/90 ${extraClass}">
+          <svg class="w-3.5 h-3.5 shrink-0 text-sky-600 dark:text-[#38bdf8]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span class="truncate">${riders.join(' · ')}</span>
+        </div>
+      `;
+    }
+
+    function renderTrips() {
+      const list = getFilteredTrips();
+      renderStats(list);
+
+      if (!list.length) {
+        tripsContainer.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      if (viewMode === 'grid') {
+        tripsContainer.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6';
+        tripsContainer.innerHTML = list.map((trip) => {
+          const hasVideo = Boolean(trip.youtubeId);
+          return `
+            <article
+              data-trip-id="${trip.id}"
+              class="group cursor-pointer bg-white dark:bg-[#0d2b3e] border border-slate-200 dark:border-sky-800/50 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:border-sky-400/60 hover:-translate-y-0.5 transition-all duration-300 flex flex-col"
+            >
+              <div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-br ${trip.gradient}">
+                <!-- Fondo visual decorativo (visible si todavía no se subió la foto en thumbs/) -->
+                <div class="absolute inset-0 flex flex-col items-center justify-center p-4 select-none pointer-events-none">
+                  <span class="text-6xl font-black tracking-tighter text-white/15 leading-none">${trip.year}</span>
+                  <svg class="w-10 h-10 text-white/40 mt-1" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 18l5-8 4 6 3-4 6 6H3z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 21c2-2 6-2 8 0" />
+                  </svg>
+                </div>
+
+                <!-- Imagen real de portada: si falla la carga se oculta y queda el degradado limpio -->
+                <img
+                  src="${trip.cover}"
+                  alt="${trip.title}"
+                  loading="lazy"
+                  onerror="this.style.display='none'"
+                  class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div class="absolute inset-0 z-20 bg-gradient-to-t from-[#071a26]/80 via-transparent to-transparent pointer-events-none"></div>
+                <span class="absolute top-3 left-3 z-30 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#071a26]/80 backdrop-blur-md text-[#38bdf8] border border-sky-400/30">
+                  ${trip.date}
+                </span>
+                <span class="absolute top-3 right-3 z-30 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#071a26]/70 backdrop-blur-md text-[#f8fafc] border border-white/15">
+                  ${trip.region}
+                </span>
+              </div>
+
+              <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <h2 class="text-lg font-extrabold tracking-tight group-hover:text-sky-600 dark:group-hover:text-[#38bdf8] transition-colors">
+                    ${trip.title}
+                  </h2>
+                  ${renderRidersInline(trip.riders, 'mt-1.5')}
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100 dark:border-sky-900/70">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold ${
+                    hasVideo
+                      ? 'bg-sky-500/15 text-sky-700 dark:text-[#38bdf8] border border-sky-400/30'
+                      : 'bg-slate-100 dark:bg-[#071a26]/70 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-sky-900/50'
+                  }">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    ${hasVideo ? 'Video resumen' : 'Video próx.'}
+                  </span>
+
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-400/25">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+                    </svg>
+                    MEGA
+                  </span>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      } else {
+        tripsContainer.className = 'flex flex-col gap-3';
+        tripsContainer.innerHTML = list.map((trip) => {
+          const hasVideo = Boolean(trip.youtubeId);
+          const videoBadge = `<span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold ${
+            hasVideo
+              ? 'bg-sky-500/15 text-sky-700 dark:text-[#38bdf8]'
+              : 'bg-slate-100 dark:bg-[#071a26]/70 text-slate-500 dark:text-slate-400'
+          }">${hasVideo ? 'Video' : 'Video próx.'}</span>`;
+          const megaBadge = `<span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300">MEGA</span>`;
+          return `
+            <article
+              data-trip-id="${trip.id}"
+              class="group cursor-pointer bg-white dark:bg-[#0d2b3e] border border-slate-200 dark:border-sky-800/50 hover:border-sky-400/60 rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center gap-4 hover:shadow-lg transition-all"
+            >
+              <div class="relative w-full sm:w-40 aspect-[16/10] rounded-xl overflow-hidden bg-gradient-to-br ${trip.gradient} shrink-0">
+                <div class="absolute inset-0 flex items-center justify-center select-none pointer-events-none">
+                  <span class="text-2xl font-black text-white/25">${trip.year}</span>
+                </div>
+                <img
+                  src="${trip.cover}"
+                  alt="${trip.title}"
+                  loading="lazy"
+                  onerror="this.style.display='none'"
+                  class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-[#38bdf8]">${trip.date}</span>
+                  <span class="text-xs font-medium text-slate-500 dark:text-slate-300">${trip.region}</span>
+                </div>
+                <h2 class="text-sm sm:text-lg font-extrabold leading-snug line-clamp-2 sm:line-clamp-1 group-hover:text-sky-600 dark:group-hover:text-[#38bdf8] transition-colors">${trip.title}</h2>
+                ${renderRidersInline(trip.riders, 'mt-1')}
+                <div class="flex sm:hidden items-center gap-1.5 mt-2">${videoBadge}${megaBadge}</div>
+              </div>
+
+              <div class="hidden sm:flex items-center gap-2 shrink-0">${videoBadge}${megaBadge}</div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      tripsContainer.querySelectorAll('[data-trip-id]').forEach((card) => {
+        card.addEventListener('click', () => openTripModal(card.dataset.tripId));
+      });
+    }
+
+    function openTripModal(tripId) {
+      const trip = TRIPS.find((t) => t.id === tripId);
+      if (!trip) return;
+
+      activeTrip = trip;
+      modalDate.textContent = trip.date;
+      modalRegion.textContent = trip.region;
+      modalTitle.textContent = trip.title;
+      modalMegaBtn.href = trip.megaUrl;
+
+      // Renderizar integrantes en el encabezado del modal
+      if (trip.riders && trip.riders.length > 0) {
+        modalRiders.innerHTML = trip.riders.map((name) => `
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-[#071a26] text-slate-600 dark:text-sky-200 border border-slate-200 dark:border-sky-800/60">
+            ${name}
+          </span>
+        `).join('');
+        modalRiders.classList.remove('hidden');
+      } else {
+        modalRiders.innerHTML = '';
+        modalRiders.classList.add('hidden');
+      }
+
+      // Renderizar sección Video resumen
+      if (trip.youtubeId && trip.youtubeId.trim() !== '') {
+        panelVideo.innerHTML = `
+          <div class="aspect-video w-full rounded-2xl overflow-hidden bg-black border border-sky-800/50 shadow-lg">
+            <iframe
+              class="w-full h-full"
+              src="https://www.youtube-nocookie.com/embed/${trip.youtubeId.trim()}?rel=0"
+              title="Video resumen - ${trip.title}"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+        `;
+      } else {
+        panelVideo.innerHTML = `
+          <div class="rounded-2xl border border-dashed border-sky-400/40 bg-slate-50 dark:bg-[#071a26]/70 p-8 sm:p-12 text-center">
+            <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-sky-500/15 text-[#38bdf8] flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <p class="font-bold text-sm sm:text-base">Próximamente — pegá el ID de YouTube No listado en el código</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">
+              Editá <code class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-[#0d2b3e] text-sky-600 dark:text-[#38bdf8] font-mono">youtubeId</code> en <code class="font-mono">TRIPS</code> dentro de <code class="font-mono">index.html</code>.
+            </p>
+          </div>
+        `;
+      }
+
+      // Renderizar sección Galería rápida
+      if (trip.photos && trip.photos.length > 0) {
+        const fallback = buildCoverFallback(trip);
+        panelGallery.innerHTML = `
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+            ${trip.photos.map((photo, idx) => `
+              <button
+                type="button"
+                data-photo-idx="${idx}"
+                class="group relative aspect-square rounded-2xl overflow-hidden bg-[#071a26] border border-slate-200 dark:border-sky-800/60 focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+              >
+                <img
+                  src="${photo.src}"
+                  alt="${photo.caption || trip.title}"
+                  loading="lazy"
+                  onerror="this.onerror=null;this.src='${fallback}'"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+              </button>
+            `).join('')}
+          </div>
+        `;
+
+        panelGallery.querySelectorAll('[data-photo-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => openLightbox(Number(btn.dataset.photoIdx)));
+        });
+      } else {
+        panelGallery.innerHTML = `
+          <div class="rounded-2xl border border-dashed border-sky-400/40 bg-slate-50 dark:bg-[#071a26]/70 p-8 sm:p-12 text-center">
+            <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-sky-500/15 text-[#38bdf8] flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <p class="font-bold text-sm sm:text-base">Todavía no hay miniaturas cargadas</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">
+              Subí fotos livianas a la carpeta <code class="font-mono">thumbs/</code> y agregalas en <code class="font-mono">photos: []</code>.
+            </p>
+          </div>
+        `;
+      }
+
+      switchModalTab('video');
+      tripModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeTripModal() {
+      tripModal.classList.add('hidden');
+      // Detener el video si estaba reproduciendo
+      panelVideo.innerHTML = '';
+      if (lightboxModal.classList.contains('hidden')) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    function switchModalTab(tab) {
+      activeTab = tab;
+      if (tab === 'video') {
+        panelVideo.classList.remove('hidden');
+        panelGallery.classList.add('hidden');
+        tabVideoBtn.classList.add('border-[#38bdf8]', 'text-sky-700', 'dark:text-[#38bdf8]');
+        tabVideoBtn.classList.remove('border-transparent', 'text-slate-500', 'dark:text-slate-400');
+        tabGalleryBtn.classList.remove('border-[#38bdf8]', 'text-sky-700', 'dark:text-[#38bdf8]');
+        tabGalleryBtn.classList.add('border-transparent', 'text-slate-500', 'dark:text-slate-400');
+      } else {
+        panelGallery.classList.remove('hidden');
+        panelVideo.classList.add('hidden');
+        tabGalleryBtn.classList.add('border-[#38bdf8]', 'text-sky-700', 'dark:text-[#38bdf8]');
+        tabGalleryBtn.classList.remove('border-transparent', 'text-slate-500', 'dark:text-slate-400');
+        tabVideoBtn.classList.remove('border-[#38bdf8]', 'text-sky-700', 'dark:text-[#38bdf8]');
+        tabVideoBtn.classList.add('border-transparent', 'text-slate-500', 'dark:text-slate-400');
+      }
+    }
+
+    function openLightbox(index) {
+      if (!activeTrip || !activeTrip.photos.length) return;
+      activePhotoIndex = (index + activeTrip.photos.length) % activeTrip.photos.length;
+      const photo = activeTrip.photos[activePhotoIndex];
+      lightboxImg.src = photo.src;
+      lightboxImg.alt = photo.caption || activeTrip.title;
+      lightboxCaption.textContent = photo.caption || activeTrip.title;
+      lightboxCounter.textContent = `${activePhotoIndex + 1} / ${activeTrip.photos.length} • ${activeTrip.title}`;
+      lightboxModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
+      if (tripModal.classList.contains('hidden')) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    function stepPhoto(delta) {
+      if (!activeTrip || !activeTrip.photos.length) return;
+      openLightbox(activePhotoIndex + delta);
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      const activeClasses = ['bg-white', 'dark:bg-[#0ea5e9]', 'text-slate-900', 'dark:text-[#071a26]', 'shadow-sm'];
+      const inactiveClasses = ['text-slate-600', 'dark:text-slate-300', 'hover:text-slate-900', 'dark:hover:text-white'];
+
+      if (mode === 'grid') {
+        viewGridBtn.classList.add(...activeClasses);
+        viewGridBtn.classList.remove(...inactiveClasses);
+        viewListBtn.classList.remove(...activeClasses);
+        viewListBtn.classList.add(...inactiveClasses);
+      } else {
+        viewListBtn.classList.add(...activeClasses);
+        viewListBtn.classList.remove(...inactiveClasses);
+        viewGridBtn.classList.remove(...activeClasses);
+        viewGridBtn.classList.add(...inactiveClasses);
+      }
+      renderTrips();
+    }
+
+    // Eventos UI
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !searchQuery);
+      renderTrips();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderTrips();
+      searchInput.focus();
+    });
+
+    resetFiltersBtn.addEventListener('click', () => {
+      activeFilter = 'Todos';
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderFilters();
+      renderTrips();
+    });
+
+    logoReset.addEventListener('click', (e) => {
+      e.preventDefault();
+      activeFilter = 'Todos';
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderFilters();
+      renderTrips();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    viewGridBtn.addEventListener('click', () => setViewMode('grid'));
+    viewListBtn.addEventListener('click', () => setViewMode('list'));
+
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem('rh_theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+    });
+
+    // Modales
+    tabVideoBtn.addEventListener('click', () => switchModalTab('video'));
+    tabGalleryBtn.addEventListener('click', () => switchModalTab('gallery'));
+    closeTripModalBtn.addEventListener('click', closeTripModal);
+    tripModal.addEventListener('click', (e) => {
+      if (e.target === tripModal) closeTripModal();
+    });
+
+    openQrBtn.addEventListener('click', () => {
+      qrModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    });
+    closeQrBtn.addEventListener('click', () => {
+      qrModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    });
+    qrModal.addEventListener('click', (e) => {
+      if (e.target === qrModal) {
+        qrModal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    });
+    copyUrlBtn.addEventListener('click', copyCurrentUrl);
+
+    closeLightboxBtn.addEventListener('click', closeLightbox);
+    prevPhotoBtn.addEventListener('click', () => stepPhoto(-1));
+    nextPhotoBtn.addEventListener('click', () => stepPhoto(1));
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+
+    // Atajos de teclado
+    document.addEventListener('keydown', (e) => {
+      if (!lightboxModal.classList.contains('hidden')) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') stepPhoto(-1);
+        if (e.key === 'ArrowRight') stepPhoto(1);
+      } else if (!tripModal.classList.contains('hidden')) {
+        if (e.key === 'Escape') closeTripModal();
+      } else if (!qrModal.classList.contains('hidden')) {
+        if (e.key === 'Escape') {
+          qrModal.classList.add('hidden');
+          document.body.style.overflow = '';
+        }
+      }
+    });
+
+    // Gestos táctiles (swipe izquierda/derecha) en el visor Lightbox para móvil
+    let touchStartX = 0;
+    let touchEndX = 0;
+    lightboxModal.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    lightboxModal.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      const diff = touchEndX - touchStartX;
+      if (Math.abs(diff) > 50) {
+        if (diff < 0) stepPhoto(1);  // Deslizar izquierda -> siguiente foto
+        if (diff > 0) stepPhoto(-1); // Deslizar derecha -> foto anterior
+      }
+    }, { passive: true });
+
+    // Init
+    (function init() {
+      try {
+        const savedTheme = localStorage.getItem('rh_theme');
+        if (savedTheme === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+      renderFilters();
+      renderTrips();
+    })();
+  </script>
+</body>
+</html>
