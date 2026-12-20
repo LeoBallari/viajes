@@ -273,19 +273,6 @@
   </div>
 
   <script>
-    /**
-     * ============================================================================
-     * GUÍA RÁPIDA PARA EDITAR TUS VIAJES (Solo tenés que tocar el array TRIPS)
-     * ----------------------------------------------------------------------------
-     * 1. megaUrl:       Enlace público de la carpeta de MEGA.
-     * 2. megaEmbedUrl:  Enlace del VIDEO resumen (archivo /file/ de MEGA).
-     *                   El código lo convierte solo a /embed/.
-     * 3. youtubeId:     Alternativa a MEGA: solo el ID de YouTube (No listado).
-     * 4. cover:         URL de la imagen de portada para la tarjeta.
-     * 5. photos:        Galería rápida. Si está vacío, busca en thumbs/<id>/
-     * 6. riders:        Nombres de los integrantes del viaje.
-     * ============================================================================
-     */
     const TRIPS = [
       {
         id: 'oeste-norte-centro-2026',
@@ -295,7 +282,7 @@
         title: 'Oeste, Norte y Centro Argentino',
         tags: ['2026', 'Argentina', 'Moto'],
         riders: [],
-        cover: 'https://upload.wikimedia.org/wikipedia/commons/b/be/Cuesta_de_Miranda.jpg',
+        cover: 'covers/2026-oeste.jpg',
         megaUrl: 'https://mega.nz/folder/LLBxwJRJ#gN75VkEZzfMAswF6WpinaQ',
         megaEmbedUrl: 'https://mega.nz/file/HCwVWLQB#sWv4CWyiY5EolWR2NLcuss1yrcFS6Zhe7aui6_f-1Ow',
         youtubeId: '',
@@ -310,7 +297,7 @@
         title: 'Merlo · Villa Gral. Belgrano',
         tags: ['2025', 'Argentina', 'Moto'],
         riders: [],
-        cover: 'https://images.unsplash.com/photo-5DrARooH5Dk?w=800',
+        cover: 'covers/2025-merlo.jpg',
         megaUrl: 'https://mega.nz/folder/eSoC2SrA#T6BmbIuOduc3qAcoOOiJdg',
         megaEmbedUrl: '',
         youtubeId: '',
@@ -325,7 +312,7 @@
         title: 'Uruguay · Brasil',
         tags: ['2025', 'Internacional', 'Moto'],
         riders: [],
-        cover: 'https://images.unsplash.com/photo-V4sYX8zbEsQ?w=800',
+        cover: 'covers/2025-uy-br.jpg',
         megaUrl: 'https://mega.nz/folder/Xapi3R6b#KlVnrVuD4vWnP4QR-nPgYw',
         megaEmbedUrl: '',
         youtubeId: '',
@@ -340,7 +327,7 @@
         title: 'Bonito, Brasil',
         tags: ['2024', 'Internacional', 'Moto'],
         riders: [],
-        cover: 'https://images.unsplash.com/photo-SWr29V3y8wA?w=800',
+        cover: 'covers/2024-bonito.jpg',
         megaUrl: 'https://mega.nz/folder/CCQHHaiR#D6M4lQyY-0nTSnLe1MdCCg',
         megaEmbedUrl: 'https://mega.nz/file/7K5ChZjJ#V8fLDZ3nLYx67bIC9YMjZSJ7xj7gYeCEtD5kR4ySLUQ',
         youtubeId: '',
@@ -355,7 +342,7 @@
         title: 'Uyuni, Bolivia',
         tags: ['2023', 'Internacional', 'Moto'],
         riders: [],
-        cover: 'https://upload.wikimedia.org/wikipedia/commons/7/7a/Salar_de_Uyuni%2C_Bolivia%2C_2016-02-04%2C_DD_31-33_HDR.JPG',
+        cover: 'covers/2023-uyuni.jpg',
         megaUrl: 'https://mega.nz/folder/WLJi2KYY#da7Unde1GRo5JhDoYsNTKA',
         megaEmbedUrl: 'https://mega.nz/file/nS51WJyY#ay0eYFVJPJk-rJclb57agCMdoAsiWQQxTVtAb8ln_SY',
         youtubeId: '',
@@ -370,7 +357,7 @@
         title: 'Norte Argentino',
         tags: ['2022', 'Argentina', 'Moto'],
         riders: [],
-        cover: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Quebrada_de_Humahuaca_%28Argentine%29.JPG',
+        cover: 'covers/2022-norte.jpg',
         megaUrl: 'https://mega.nz/folder/rbIlmToC#rsWK0q7SeA-YKJPI44xuuQ',
         megaEmbedUrl: '',
         youtubeId: '',
@@ -385,7 +372,7 @@
         title: 'Norte Argentino',
         tags: ['2021', 'Argentina', 'Moto'],
         riders: [],
-        cover: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Quebrada_de_Humahuaca_%28Argentine%29.JPG',
+        cover: 'covers/2021-norte.jpg',
         megaUrl: 'https://mega.nz/folder/maIw2LID#tKMe5puptxFXQCYUT4Q30Q',
         megaEmbedUrl: '',
         youtubeId: '',
@@ -396,7 +383,6 @@
 
     const FILTERS = ['Todos', '2026', '2025', '2024', '2023', '2022', '2021', 'Argentina', 'Internacional', 'Moto'];
 
-    // Estado
     let activeFilter = 'Todos';
     let searchQuery = '';
     let viewMode = 'grid';
@@ -405,7 +391,6 @@
     let activePhotoIndex = 0;
     let toastTimer = null;
 
-    // DOM
     const filterContainer = document.getElementById('filterContainer');
     const tripsContainer = document.getElementById('tripsContainer');
     const emptyState = document.getElementById('emptyState');
@@ -418,7 +403,6 @@
     const viewListBtn = document.getElementById('viewListBtn');
     const themeToggleBtn = document.getElementById('themeToggleBtn');
 
-    // Trip Modal
     const tripModal = document.getElementById('tripModal');
     const closeTripModalBtn = document.getElementById('closeTripModalBtn');
     const modalDate = document.getElementById('modalDate');
@@ -431,13 +415,11 @@
     const panelVideo = document.getElementById('panelVideo');
     const panelGallery = document.getElementById('panelGallery');
 
-    // QR Modal
     const qrModal = document.getElementById('qrModal');
     const openQrBtn = document.getElementById('openQrBtn');
     const closeQrBtn = document.getElementById('closeQrBtn');
     const copyUrlBtn = document.getElementById('copyUrlBtn');
 
-    // Lightbox Modal
     const lightboxModal = document.getElementById('lightboxModal');
     const closeLightboxBtn = document.getElementById('closeLightboxBtn');
     const lightboxImg = document.getElementById('lightboxImg');
@@ -487,7 +469,6 @@
     }
 
     function toMegaEmbed(url) {
-      // Convierte https://mega.nz/file/XXX#YYY  ->  https://mega.nz/embed/XXX#YYY
       return url.replace('https://mega.nz/file/', 'https://mega.nz/embed/');
     }
 
@@ -705,7 +686,6 @@
         modalRiders.classList.add('hidden');
       }
 
-      // --- VIDEO RESUMEN: prioridad MEGA embed, luego YouTube, luego placeholder ---
       if (trip.megaEmbedUrl && trip.megaEmbedUrl.trim() !== '') {
         panelVideo.innerHTML = `
           <div class="aspect-video w-full rounded-2xl overflow-hidden bg-black border border-sky-800/50 shadow-lg">
@@ -749,7 +729,6 @@
         `;
       }
 
-      // --- GALERÍA RÁPIDA: autodetección desde GitHub si photos está vacío ---
       if (!trip.photos || trip.photos.length === 0) {
         if (!trip._photosLoaded) {
           try {
@@ -889,7 +868,6 @@
       renderTrips();
     }
 
-    // Eventos UI
     searchInput.addEventListener('input', (e) => {
       searchQuery = e.target.value;
       clearSearchBtn.classList.toggle('hidden', !searchQuery);
